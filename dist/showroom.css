@@ -69,7 +69,6 @@ body:has(.catalogue-dialog[open]) { overflow: hidden; }
 
 .site-footer { padding: 3rem 0 5.4rem; }
 .site-footer-grid { display: grid; grid-template-columns: 1.1fr .9fr .85fr 1.15fr; gap: 1.4rem; }
-.site-footer .brand-mark { color: var(--light-clay); }
 .footer-brand p { max-width: 15rem; margin-top: .85rem; color: #eadce2; }
 .site-footer .footer-links { display: grid; align-content: start; gap: .4rem; }
 .footer-links h2 { font: 700 .93rem/1.4 var(--body); letter-spacing: .015em; margin-bottom: .2rem; color: var(--light-clay); }
