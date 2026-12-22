@@ -17,7 +17,7 @@ function designReference(design) {
 
 function designEnquiry(design) {
   return whatsappUrl([
-    "Hello Iconic Wallpapers, I’m interested in this wallpaper design.",
+    "Hello IconicDecor Wallpapers, I’m interested in this wallpaper design.",
     ...designReference(design),
     `Design: ${design.title}`,
     `Design photo: ${new URL(design.image, "https://iconicdecorwallpaper.com/").href}`,
@@ -32,27 +32,57 @@ function element(tag, text, className) {
   return el;
 }
 
-function designImage(design, alt = design.title) {
-  const img = new Image();
-  img.src = design.image;
-  img.alt = alt;
-  img.width = design.width;
-  img.height = design.height;
-  img.loading = "lazy";
-  img.decoding = "async";
-  return img;
+const designDialog = document.querySelector(".catalogue-dialog");
+const previewFormLink = designDialog?.querySelector("[data-preview-form]");
+previewFormLink?.addEventListener("click", () => designDialog.close());
+
+function showDesignPreview(design) {
+  const image = designDialog.querySelector("[data-preview-image]");
+  image.src = design.image;
+  image.alt = design.title;
+  designDialog.querySelector("#catalogue-dialog-title").textContent = design.title;
+  designDialog.querySelector("[data-preview-category]").textContent = categoryLabels[design.category];
+  designDialog.querySelector("[data-preview-code]").textContent = design.code;
+  designDialog.querySelector("[data-preview-pdf]").textContent = design.pdf;
+  designDialog.querySelector("[data-preview-whatsapp]").href = designEnquiry(design);
+  previewFormLink.href = `./?design=${encodeURIComponent(design.id)}#visit`;
+  designDialog.showModal();
 }
 
-const categoryPreview = document.querySelector("[data-catalogue-preview]");
-if (categoryPreview) {
-  for (const [category, label] of Object.entries(categoryLabels)) {
-    const cover = catalogueDesigns.find((design) => design.category === category);
-    if (!cover) continue;
-    const link = element("a", null, "category-card");
-    link.href = `designs.html?category=${category}`;
-    link.append(designImage(cover, ""), element("span", label));
-    categoryPreview.append(link);
-  }
+function designCard(design) {
+  const article = element("article", null, "design-card");
+  const photo = element("button", null, "design-photo");
+  photo.type = "button";
+  photo.setAttribute("aria-label", `Preview ${design.title}, design ${design.code}`);
+
+  const image = new Image();
+  image.src = design.image;
+  image.alt = "";
+  image.width = design.width;
+  image.height = design.height;
+  image.loading = "lazy";
+  image.decoding = "async";
+  photo.append(image);
+  photo.addEventListener("click", () => showDesignPreview(design));
+
+  const copy = element("div", null, "design-copy");
+  const reference = element("p", `Design ${design.code}`, "design-code");
+  const action = element("a", "Enquire on WhatsApp", "text-link");
+  action.href = designEnquiry(design);
+  action.target = "_blank";
+  action.rel = "noopener noreferrer";
+  action.setAttribute("aria-label", `Enquire on WhatsApp about ${design.title}, design ${design.code}`);
+  copy.append(element("h3", design.title), reference, element("p", design.collection), action);
+  article.append(photo, copy);
+  return article;
+}
+
+const featuredGrid = document.querySelector("[data-featured-designs]");
+if (featuredGrid) {
+  const featured = featuredGrid.dataset.featuredDesigns.trim().split(/\s+/)
+    .map((id) => catalogueDesigns.find((design) => design.id === id))
+    .filter(Boolean);
+  featuredGrid.append(...featured.map(designCard));
 }
 
 const catalogueGrid = document.querySelector("[data-catalogue-grid]");
@@ -63,45 +93,11 @@ function initialiseCatalogue(grid) {
   const search = document.querySelector("[data-design-search]");
   const results = document.querySelector("[data-catalogue-results]");
   const more = document.querySelector("[data-catalogue-more]");
-  const dialog = document.querySelector(".catalogue-dialog");
   const tabs = Array.from(controls.querySelectorAll("[data-category]"));
   const pageSize = 16;
   const requested = pageParams.get("category");
   let selected = Object.hasOwn(categoryLabels, requested) ? requested : "all";
   let limit = pageSize;
-
-  function showPreview(design) {
-    const image = dialog.querySelector("[data-preview-image]");
-    image.src = design.image;
-    image.alt = design.title;
-    dialog.querySelector("#catalogue-dialog-title").textContent = design.title;
-    dialog.querySelector("[data-preview-category]").textContent = categoryLabels[design.category];
-    dialog.querySelector("[data-preview-code]").textContent = design.code;
-    dialog.querySelector("[data-preview-pdf]").textContent = design.pdf;
-    dialog.querySelector("[data-preview-whatsapp]").href = designEnquiry(design);
-    dialog.querySelector("[data-preview-form]").href = `index.html?design=${encodeURIComponent(design.id)}#visit`;
-    dialog.showModal();
-  }
-
-  function card(design) {
-    const article = element("article", null, "design-card");
-    const photo = element("button", null, "design-photo");
-    photo.type = "button";
-    photo.setAttribute("aria-label", `Preview ${design.title}, design ${design.code}`);
-    photo.append(designImage(design));
-    photo.addEventListener("click", () => showPreview(design));
-
-    const copy = element("div", null, "design-copy");
-    const reference = element("p", `Design ${design.code}`, "design-code");
-    const action = element("a", "Enquire on WhatsApp", "text-link");
-    action.href = designEnquiry(design);
-    action.target = "_blank";
-    action.rel = "noopener noreferrer";
-    action.setAttribute("aria-label", `Enquire on WhatsApp about ${design.title}, design ${design.code}`);
-    copy.append(element("h3", design.title), reference, element("p", design.collection), action);
-    article.append(photo, copy);
-    return article;
-  }
 
   function render() {
     for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.category === selected));
@@ -111,7 +107,7 @@ function initialiseCatalogue(grid) {
       return (selected === "all" || design.category === selected) && words.every((word) => terms.includes(word));
     });
     const visible = matches.slice(0, limit);
-    grid.replaceChildren(...visible.map(card));
+    grid.replaceChildren(...visible.map(designCard));
     results.textContent = matches.length
       ? `Showing ${visible.length} of ${matches.length} ${matches.length === 1 ? "design" : "designs"}`
       : "No designs found. Try another search or style.";
@@ -170,7 +166,7 @@ function initialiseEnquiry(form) {
     phone.setCustomValidity(validPhone ? "" : "Enter a valid phone number.");
     if (!form.reportValidity()) return;
     const message = [
-      "Hello Iconic Wallpapers, I’d like to enquire about wallpaper.",
+      "Hello IconicDecor Wallpapers, I’d like to enquire about wallpaper.",
       `Name: ${name.value.trim()}`,
       `Phone: ${phone.value.trim()}`,
       ...(room.value ? [`Room / space: ${room.value}`] : []),

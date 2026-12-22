@@ -177,7 +177,7 @@ function combinedArea(items) {
 }
 
 function orderMessage(items, { customer, pin, notes }) {
-  const lines = [`Hello Iconic Wallpapers, I'd like to place a wallpaper order.`, "", `Name: ${customer}`];
+  const lines = [`Hello IconicDecor Wallpapers, I'd like to place a wallpaper order.`, "", `Name: ${customer}`];
   if (pin) lines.push(`Delivery PIN: ${pin}`);
   lines.push("");
   for (const [index, item] of items.entries()) {
