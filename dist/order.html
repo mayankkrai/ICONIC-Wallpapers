@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="ordering.css">
+  <link rel="stylesheet" href="showroom.css">
   <script src="script.js" defer></script>
   <script src="ordering.js" defer></script>
 </head>
@@ -23,9 +24,9 @@
       </a>
       <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="index.html#styles">Wallpaper styles</a>
-        <a href="index.html#planning">Plan your wall</a>
-        <a href="index.html#visit">Visit us</a>
+        <a href="designs.html">Catalogue</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="index.html#visit">Showroom</a>
       </nav>
       <a class="button button-outline header-order" href="order.html" aria-current="page">View order<span class="order-count" data-order-count></span></a>
     </div>
@@ -110,15 +111,42 @@
     </div>
   </main>
 
-  <footer class="footer">
-    <div class="shell footer-inner">
-      <a class="brand" href="index.html" aria-label="Iconic Wallpapers home">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="brand-name">Iconic <span>Wallpapers</span></span>
-      </a>
-      <a class="footer-visit" href="index.html#visit">Sector 137, Noida</a>
-      <a href="tel:+919266845485">+91 92668 45485</a>
+  <footer class="footer site-footer">
+    <div class="shell">
+      <div class="site-footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Iconic Wallpapers home">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="brand-name">Iconic <span>Wallpapers</span></span>
+          </a>
+          <p>Wallpaper, murals and textures for the rooms you live in.</p>
+        </div>
+        <nav aria-label="Explore" class="footer-links">
+          <h2>Explore</h2>
+          <a href="designs.html">Wallpaper catalogue</a>
+          <a href="designs.html?category=floral">Floral &amp; botanical</a>
+          <a href="designs.html?category=texture">Textured wallpaper</a>
+          <a href="designs.html?category=3d">3D &amp; geometric</a>
+        </nav>
+        <nav aria-label="Support" class="footer-links">
+          <h2>Plan your wall</h2>
+          <a href="wallpaper.html">Measure &amp; estimate</a>
+          <a href="index.html#visit">Send an enquiry</a>
+          <a href="index.html#reviews">Customer reviews</a>
+        </nav>
+        <div class="footer-links">
+          <h2>Noida showroom</h2>
+          <address>Paramount Florence Plaza, Fresco Chowk<br>Sector 137, Noida, UP 201304</address>
+          <a href="tel:+919266845485">+91 92668 45485</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Iconic+Wallpapers%2C+Paramount+Florence+Plaza%2C+Fresco+Chowk%2C+Sector+137%2C+Noida+201304">Get directions</a>
+        </div>
+      </div>
+      <div class="footer-base"><span>© Iconic Wallpapers</span><a href="https://wa.me/919266845485">Chat with the showroom on WhatsApp</a></div>
     </div>
   </footer>
+  <aside class="quick-contact" aria-label="Quick contact">
+    <a class="quick-call" href="tel:+919266845485"><span aria-hidden="true">☎</span> Call now</a>
+    <a class="quick-whatsapp" href="https://wa.me/919266845485">WhatsApp</a>
+  </aside>
 </body>
 </html>

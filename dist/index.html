@@ -6,16 +6,20 @@
   <meta name="theme-color" content="#382532">
   <title>Iconic Wallpapers | Wallpaper Showroom in Sector 137, Noida</title>
   <meta name="description" content="Explore floral, botanical, textured and geometric wallpaper inspiration, and visit Iconic Wallpapers at Paramount Florence Plaza in Sector 137, Noida.">
+  <link rel="canonical" href="https://iconicdecorwallpaper.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Iconic Wallpapers">
   <meta property="og:title" content="Iconic Wallpapers | Wallpaper Showroom in Noida">
   <meta property="og:description" content="Find inspiration for your walls and visit our wallpaper showroom in Sector 137, Noida.">
-  <meta property="og:url" content="https://iconic-wallpapers.pages.dev/">
-  <meta property="og:image" content="https://iconic-wallpapers.pages.dev/assets/hero.webp">
+  <meta property="og:url" content="https://iconicdecorwallpaper.com/">
+  <meta property="og:image" content="https://iconicdecorwallpaper.com/assets/hero.webp">
   <meta property="og:image:alt" content="Antique blush floral wallpaper behind a cognac sofa">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="showroom.css">
   <script src="script.js" defer></script>
+  <script src="catalogue-data.js" defer></script>
+  <script src="showroom.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,9 +49,9 @@
       </a>
       <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="#styles">Wallpaper styles</a>
-        <a href="#planning">Plan your wall</a>
-        <a href="#visit">Visit us</a>
+        <a href="designs.html">Catalogue</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Showroom</a>
       </nav>
       <a class="button button-outline header-order" href="wallpaper.html">Order wallpaper</a>
     </div>
@@ -58,10 +62,10 @@
       <div class="hero-copy">
         <p class="eyebrow">Iconic Wallpapers · Noida</p>
         <h1 id="hero-title">Make the walls<br> <em>your own.</em></h1>
-        <p>From painterly florals to quiet textures, find wallpaper inspiration for the rooms you live in.</p>
+        <p>From painterly florals to quiet textures, explore our catalogues and find a wallpaper worth coming home to.</p>
         <div class="actions">
-          <a class="button button-clay" href="#styles">Explore wallpaper styles</a>
-          <a class="text-link" href="wallpaper.html">Size &amp; order</a>
+          <a class="button button-clay" href="designs.html">Explore the catalogue</a>
+          <a class="text-link" href="#visit">Visit the showroom</a>
         </div>
       </div>
       <figure class="hero-image">
@@ -70,61 +74,16 @@
       </figure>
     </section>
 
-    <section class="shell styles section-space" id="styles" aria-labelledby="styles-title">
+    <section class="shell catalogue-preview section-space" id="styles" aria-labelledby="styles-title">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">Wallpaper inspiration</p>
-          <h2 id="styles-title">Find your pattern.</h2>
-        </div>
-        <p>Explore four looks, from bold feature walls to subtle finishes that work across an entire room.</p>
+        <div><p class="eyebrow">Browse the catalogues</p><h2 id="styles-title">Find your pattern.</h2></div>
+        <p>Explore wallpaper by style, see the design up close, and send the exact design code to our showroom.</p>
       </div>
-      <div class="filters" role="group" aria-label="Filter wallpaper styles" hidden>
-        <button type="button" data-filter="all" aria-pressed="true">All styles</button>
-        <button type="button" data-filter="botanical" aria-pressed="false">Botanical</button>
-        <button type="button" data-filter="floral" aria-pressed="false">Floral</button>
-        <button type="button" data-filter="texture" aria-pressed="false">Textured</button>
-        <button type="button" data-filter="geometric" aria-pressed="false">Geometric</button>
+      <div class="category-grid" data-catalogue-preview></div>
+      <div class="actions catalogue-actions">
+        <a class="button button-dark" href="designs.html">Browse all designs</a>
+        <a class="text-link" href="wallpaper.html">Calculate your wall area</a>
       </div>
-      <p class="visually-hidden" id="filter-status" role="status"></p>
-      <div class="style-grid">
-        <article class="style-card" data-style="botanical">
-          <img src="assets/tropical.webp" width="540" height="660" loading="lazy" alt="Oversized green palm leaves on wallpaper behind a green velvet chair">
-          <div class="card-caption">
-            <div><h3>Botanical</h3><p>Leaf motifs and natural greens</p></div>
-            <button type="button" class="detail-trigger" aria-label="View botanical wallpaper inspiration" hidden><span aria-hidden="true">+</span></button>
-          </div>
-          <a class="card-order text-link" href="wallpaper.html?style=botanical" aria-label="Size and order botanical wallpaper">Size &amp; order</a>
-          <p class="visually-hidden style-note">Oversized leaves suit a feature wall with simple furniture. For a quieter look, try smaller motifs in soft olive or sage.</p>
-        </article>
-        <article class="style-card" data-style="floral">
-          <img src="assets/floral.webp" width="540" height="660" loading="lazy" alt="Close view of blush peonies and delicate stems on dark wallpaper">
-          <div class="card-caption">
-            <div><h3>Floral</h3><p>Painterly blooms and soft colour</p></div>
-            <button type="button" class="detail-trigger" aria-label="View floral wallpaper inspiration" hidden><span aria-hidden="true">+</span></button>
-          </div>
-          <a class="card-order text-link" href="wallpaper.html?style=floral" aria-label="Size and order floral wallpaper">Size &amp; order</a>
-          <p class="visually-hidden style-note">Large, painterly blooms can frame a bed or sofa. Repeat one colour from the wallpaper in your cushions or curtains to tie the room together.</p>
-        </article>
-        <article class="style-card" data-style="texture">
-          <img src="assets/textures.webp" width="540" height="660" loading="lazy" alt="Warm woven wallcovering with sunlight falling across its texture">
-          <div class="card-caption">
-            <div><h3>Textured</h3><p>Woven looks and warm neutrals</p></div>
-            <button type="button" class="detail-trigger" aria-label="View textured wallpaper inspiration" hidden><span aria-hidden="true">+</span></button>
-          </div>
-          <a class="card-order text-link" href="wallpaper.html?style=texture" aria-label="Size and order textured wallpaper">Size &amp; order</a>
-          <p class="visually-hidden style-note">A fine weave adds depth to a wall in a neutral room. Look at a sample in daylight and under your evening lights, since both bring out different details.</p>
-        </article>
-        <article class="style-card" data-style="geometric">
-          <img src="assets/geometric.webp" width="540" height="660" loading="lazy" alt="Navy and brass Art Deco fan wallpaper beside a gold lamp">
-          <div class="card-caption">
-            <div><h3>Geometric</h3><p>Repeating shapes and clean lines</p></div>
-            <button type="button" class="detail-trigger" aria-label="View geometric wallpaper inspiration" hidden><span aria-hidden="true">+</span></button>
-          </div>
-          <a class="card-order text-link" href="wallpaper.html?style=geometric" aria-label="Size and order geometric wallpaper">Size &amp; order</a>
-          <p class="visually-hidden style-note">A repeating fan or diamond pattern gives an entryway or dining room a defined rhythm. Check how the repeat will sit around corners and doorways.</p>
-        </article>
-      </div>
-      <p class="image-note">Illustrative room scenes. Ask the showroom about current designs and availability.</p>
     </section>
 
     <section class="order-intro" id="ordering" aria-labelledby="ordering-title">
@@ -158,47 +117,115 @@
       </div>
     </section>
 
-    <section class="shell visit section-space" id="visit" aria-labelledby="visit-title">
-      <div>
-        <p class="eyebrow">Visit us in Noida</p>
-        <h2 id="visit-title">See the details<br> <em>in person.</em></h2>
-        <p>Visit Iconic Wallpapers to see how colour, scale and texture look up close. Call ahead to ask about current designs or showroom timings.</p>
-      </div>
-      <div class="contact-card">
-        <div class="contact-label">Showroom</div>
-        <h3>Iconic Wallpapers</h3>
-        <address>Paramount Florence Plaza, Fresco Chowk<br>Sector 137, Noida, Uttar Pradesh 201304</address>
-        <a class="phone-number" href="tel:+919266845485">+91 92668 45485</a>
-        <div class="actions">
-          <a class="button button-dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=Iconic+Wallpapers%2C+Paramount+Florence+Plaza%2C+Fresco+Chowk%2C+Sector+137%2C+Noida+201304">Get directions</a>
-          <a class="button button-outline" href="tel:+919266845485">Call showroom</a>
+    <section class="review-section" id="reviews" aria-labelledby="reviews-title">
+      <div class="shell review-inner">
+        <div>
+          <p class="eyebrow">Customer reviews</p>
+          <h2 id="reviews-title">From our customers.</h2>
         </div>
+        <div class="review-links">
+          <p>Read reviews for our Sector 137 showroom on Google, or share your experience with us.</p>
+          <div class="actions">
+            <a class="button button-dark" href="https://www.google.com/search?q=Iconic+Wallpapers+Noida&amp;kgmid=%2Fg%2F11g69h6n41#lrd=0x390ce9aabeff0adf:0x4d7deefe913955f1,1,,,,">Read all Google reviews</a>
+            <a class="text-link" href="https://wa.me/919266845485?text=Hello%20Iconic%20Wallpapers%2C%20I%20would%20like%20to%20share%20feedback%20about%20my%20experience.">Share feedback</a>
+          </div>
+        </div>
+        <div class="review-quotes">
+          <figure>
+            <blockquote>“Impressive designs, excellent quality and a great overall experience.”</blockquote>
+            <figcaption>Khushi Gupta · <a href="https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s107841265122437905803!2s0x390ce9aabeff0adf:0x4d7deefe913955f1">Google review</a></figcaption>
+          </figure>
+          <figure>
+            <blockquote>“Good product quality, polite behaviour and timely installation.”</blockquote>
+            <figcaption>Vijay Pal · <a href="https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s111174303225134053058!2s0x390ce9aabeff0adf:0x4d7deefe913955f1">Google review</a></figcaption>
+          </figure>
+          <figure>
+            <blockquote>“Beautiful collection of modern wallpapers.”</blockquote>
+            <figcaption>Atul Prajapati · <a href="https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s106455845254692744233!2s0x390ce9aabeff0adf:0x4d7deefe913955f1">Google review</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell showroom section-space" id="visit" aria-labelledby="visit-title">
+      <div class="showroom-details">
+        <p class="eyebrow">Visit &amp; contact</p>
+        <h2 id="visit-title">Let’s plan your wall.</h2>
+        <p>Visit the showroom to compare patterns and textures. For an enquiry, share your wall measurements or a design you’ve shortlisted.</p>
+        <dl>
+          <div><dt>Showroom</dt><dd><address>Paramount Florence Plaza, Fresco Chowk<br>Sector 137, Noida, Uttar Pradesh 201304</address></dd></div>
+          <div><dt>Call or WhatsApp</dt><dd><a href="tel:+919266845485">+91 92668 45485</a></dd></div>
+        </dl>
+        <div class="actions">
+          <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Iconic+Wallpapers%2C+Paramount+Florence+Plaza%2C+Fresco+Chowk%2C+Sector+137%2C+Noida+201304">Get directions</a>
+          <a class="text-link" href="https://wa.me/919266845485">Chat with the showroom</a>
+        </div>
+      </div>
+      <div class="enquiry-panel">
+        <h3>Send an enquiry</h3>
+        <div class="selected-design" id="enquiry-design" hidden>
+          <div><strong>Selected design</strong><span></span></div>
+          <button type="button" class="text-link" data-clear-design>Clear</button>
+        </div>
+        <form id="showroom-enquiry" hidden>
+          <div class="enquiry-fields">
+            <label>Your name<input id="enquiry-name" autocomplete="name" maxlength="80" required></label>
+            <label>Mobile number<input id="enquiry-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" required></label>
+          </div>
+          <label>Room or space <span>(optional)</span>
+            <select id="enquiry-room">
+              <option value="">Select a room</option>
+              <option>Living room</option><option>Bedroom</option><option>Dining room</option>
+              <option>Kids’ room</option><option>Office or study</option><option>Other</option>
+            </select>
+          </label>
+          <label>Wall measurements or message <span>(optional)</span>
+            <textarea id="enquiry-details" maxlength="800" rows="4" placeholder="Tell us the wall width and height, your area or the design code."></textarea>
+          </label>
+          <p class="enquiry-help">Your details are added to a WhatsApp message for you to review and send.</p>
+          <button class="button button-dark" type="submit">Continue to WhatsApp</button>
+        </form>
+        <noscript><p><a href="https://wa.me/919266845485">Send an enquiry directly on WhatsApp</a>.</p></noscript>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="shell footer-inner">
-      <a class="brand" href="#top" aria-label="Iconic Wallpapers home">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="brand-name">Iconic <span>Wallpapers</span></span>
-      </a>
-      <span>Sector 137, Noida</span>
-      <a href="tel:+919266845485">+91 92668 45485</a>
+  <footer class="footer site-footer">
+    <div class="shell">
+      <div class="site-footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Iconic Wallpapers home">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="brand-name">Iconic <span>Wallpapers</span></span>
+          </a>
+          <p>Wallpaper, murals and textures for the rooms you live in.</p>
+        </div>
+        <nav aria-label="Explore" class="footer-links">
+          <h2>Explore</h2>
+          <a href="designs.html">Wallpaper catalogue</a>
+          <a href="designs.html?category=floral">Floral &amp; botanical</a>
+          <a href="designs.html?category=texture">Textured wallpaper</a>
+          <a href="designs.html?category=3d">3D &amp; geometric</a>
+        </nav>
+        <nav aria-label="Support" class="footer-links">
+          <h2>Plan your wall</h2>
+          <a href="wallpaper.html">Measure &amp; estimate</a>
+          <a href="index.html#visit">Send an enquiry</a>
+          <a href="index.html#reviews">Customer reviews</a>
+        </nav>
+        <div class="footer-links">
+          <h2>Noida showroom</h2>
+          <address>Paramount Florence Plaza, Fresco Chowk<br>Sector 137, Noida, UP 201304</address>
+          <a href="tel:+919266845485">+91 92668 45485</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Iconic+Wallpapers%2C+Paramount+Florence+Plaza%2C+Fresco+Chowk%2C+Sector+137%2C+Noida+201304">Get directions</a>
+        </div>
+      </div>
+      <div class="footer-base"><span>© Iconic Wallpapers</span><a href="https://wa.me/919266845485">Chat with the showroom on WhatsApp</a></div>
     </div>
   </footer>
-
-  <dialog class="style-dialog" aria-labelledby="dialog-title">
-    <form method="dialog">
-      <button class="dialog-close" aria-label="Close wallpaper inspiration" autofocus>×</button>
-    </form>
-    <img src="assets/floral.webp" alt="" width="540" height="660" loading="lazy">
-    <div class="dialog-copy">
-      <p class="eyebrow">Wallpaper inspiration</p>
-      <h2 id="dialog-title"></h2>
-      <p class="dialog-note"></p>
-      <a class="button button-dark" data-dialog-order href="wallpaper.html">Size &amp; order</a>
-    </div>
-  </dialog>
+  <aside class="quick-contact" aria-label="Quick contact">
+    <a class="quick-call" href="tel:+919266845485"><span aria-hidden="true">☎</span> Call now</a>
+    <a class="quick-whatsapp" href="https://wa.me/919266845485">WhatsApp</a>
+  </aside>
 </body>
 </html>
